@@ -1,6 +1,6 @@
 # Γ-point correction of periodic RI-RS G₀W₀ in CP2K for 2D slabs: convergence with the k mesh
 
-This repository contains all inputs, outputs and scripts of the benchmark for a CP2K pull request that changes the Γ-point (*q* → 0) correction of periodic RI-RS G₀W₀ with k-points (`&PROPERTIES &BANDSTRUCTURE &GW` with `&RI_RS`) for 2D slabs (`PERIODIC XY`). The pull request builds on https://github.com/cp2k/cp2k/pull/7104, which introduced a periodic Gaussian model for this correction. The benchmark tests how the exchange self-energy Σˣ of four slabs depends on the k mesh *N*×*N*×1, with the current CP2K master and with the pull request.
+This repository contains all inputs, outputs and scripts of the benchmark for a CP2K pull request that changes the Γ-point (*q* → 0) correction of periodic RI-RS G₀W₀ with k-points (`&PROPERTIES &BANDSTRUCTURE &GW` with `&RI_RS`) for 2D slabs (`PERIODIC XY`). The pull request builds on https://github.com/cp2k/cp2k/pull/7104, which introduced a periodic Gaussian model for this correction. The benchmark tests how the exchange self-energy Σˣ of four slabs depends on the k mesh *N*×*N*×1, with the current CP2K master and with the pull request. A second test set of sixteen 2D materials with realistic settings (section "Sixteen 2D materials with realistic settings") compares the Hartree-Fock and G₀W₀ band edges and the G₀W₀ gap of both codes.
 
 With the current CP2K master, Σˣ of a slab converges slowly with *N*, and on Γ-centred meshes (odd *N*) it alternates against even *N*. There are two causes, and the pull request removes both:
 
@@ -48,6 +48,65 @@ The figure shows the HF VBM at Γ against *N* for *N* ≥ 5, in meV relative to 
 
 The G₀W₀ band gap of the slabs still differs between odd and even *N* with the pull request. For hBN, neighbouring meshes with 11 ≤ *N* ≤ 16 differ by 58–113 meV, and 32×32×1 and 33×33×1 by 48 meV; the current CP2K master gives nearly the same differences (62–117 meV and 46 meV). The Hartree-Fock energy of the highest occupied band at Γ no longer shows such a difference; the remaining one is attributed to Σᶜ, where *W*(***q*** = 0) still uses the average over the neighbours. The pull request does not address this. The G₀W₀ gaps of all runs are in the table of all test cases.
 
+## Sixteen 2D materials with realistic settings
+
+### Test set
+
+- 16 monolayers: MoS₂, MoSe₂, MoTe₂, WS₂, WSe₂, WTe₂ (2H structure), SnS₂, SnSe₂, HfS₂, HfSe₂, ZrS₂, ZrSe₂, PtS₂, PtSe₂ (1T structure), hBN and SiC (planar honeycomb).
+- How the set was chosen: common semiconducting monolayers of the transition-metal dichalcogenide families, plus two planar honeycomb monolayers. The set was fixed before the runs.
+- k meshes *N*×*N*×1 with every *N* from 6 to 18 (odd *N* is a Γ-centred mesh), with the current CP2K master and with the pull request: 16 × 2 × 13 = 416 runs. All 416 runs finished, and no result was removed.
+
+### Settings and code versions
+
+G₀W₀@PBE with aug-DZVP-MOLOPT-GTH-q*N*-tier-2 basis sets (file `BASIS_AUG_MOLOPT_GTH`), GTH-PBE pseudopotentials, `CUTOFF 500`, `REL_CUTOFF 100`, `PERIODIC XY` with the analytic Poisson solver, 30 time and frequency points, Padé analytic continuation, RI basis from `AUTO_RI` with `RI_AO_RATIO 3`, real-space grid with `RS_AO_RATIO 6`, Broyden mixing in the SCF. The structures are built with `ase.build` (`mx2`, `graphene`) from the lattice constants and layer thicknesses listed in `2d_materials/scripts/make_inputs.py`; the cell height is 20 Å.
+
+The two codes are the current CP2K master and the pull request applied on it. Each run used 2 MPI ranks with 8 threads each; 14 materials ran on Otus, WSe₂ and MoS₂ on Noctua 2 (both PC2 Paderborn).
+
+Five energies are read from the output `gw.out` of every run (`2d_materials/results_2d.txt`, in eV): the G₀W₀ valence band maximum (VBM), conduction band minimum (CBM) and indirect gap, and the Hartree-Fock VBM and CBM (*ε*_PBE + Σˣ − *v*_xc; they contain Σˣ and no Σᶜ).
+
+In all figures the red dashed line with circles is the current CP2K master and the blue line with squares is the pull request. The y axis is the energy minus a rounded reference energy that is given in the axis label, in meV. "Converged value" below means the mean of *N* = 16 and 18 of the same code. The headline measure is the distance of the odd meshes from the curve through the even meshes, |*E*(*N*) − (*E*(*N*−1) + *E*(*N*+1))/2|, averaged over the odd meshes *N* = 9, 11, 13, 15, 17; "smaller" and "larger" mean by more than 2 meV. The distance of the odd meshes from the converged value is given as a second measure. The converged values of the two codes agree within 1 meV for all 16 materials and all five energies, and on every even mesh the two codes agree within 3 meV.
+
+### Hartree-Fock VBM (Σˣ alone)
+
+![](2d_materials/fig_2d_hf_vbm_vs_kmesh.png)
+
+- With the current CP2K master, the value on an odd mesh lies below the curve through the even meshes. With the pull request the odd meshes are on or close to that curve: for hBN, the odd meshes *N* = 9, 11, 13 are 16, 9, 5 meV below the converged value with the current CP2K master and 6, 3, 2 meV above it with the pull request; for HfS₂, 24, 13, 8 meV below against 4, 1, 0 meV.
+- Distance of the odd meshes from the curve through the even meshes: smaller with the pull request for 14 of 16 materials, the same within 2 meV for 2 of 16 (SnS₂, SnSe₂), larger for 0 of 16. Distance from the converged value: smaller for 9 of 16, the same for 7 of 16, larger for 0 of 16.
+- For the Hf and Zr dichalcogenides the Hartree-Fock VBM still alternates between odd and even *N* with the pull request, less than before (distance from the even-mesh curve: HfS₂ 22 → 13 meV, ZrS₂ 27 → 17 meV, HfSe₂ 44 → 34 meV, ZrSe₂ 65 → 54 meV). SnS₂ and SnSe₂ scatter by about 10 meV with both codes and do not improve.
+- On 7×7×1 the pull request is further from the converged value for the six 2H monolayers, hBN and SiC (MoS₂: 104 against 70 meV); there its value is close to the curve through the even meshes, which is itself far from converged (127 meV on 6×6×1, 36 meV on 8×8×1).
+
+The corresponding figure for the Hartree-Fock CBM is `2d_materials/fig_2d_hf_cbm_vs_kmesh.png`: distance of the odd meshes from the even-mesh curve smaller for 10 of 16 materials, the same for 6 of 16, larger for 0 of 16; distance from the converged value smaller for 7 of 16, the same for 6 of 16, larger for 3 of 16 (PtS₂, PtSe₂, SiC).
+
+### G₀W₀ VBM
+
+![](2d_materials/fig_2d_vbm_vs_kmesh.png)
+
+- Distance of the odd meshes from the curve through the even meshes: smaller with the pull request for 13 of 16 materials, the same within 2 meV for 2 of 16 (SnS₂, SnSe₂), larger for 1 of 16 (PtSe₂, 3 → 5 meV). HfS₂ on *N* = 9 and 11 lies 18 and 11 meV below the mean of the two neighbouring even meshes with the current CP2K master, and 5 and 2 meV with the pull request.
+- An offset of the odd meshes remains, because on a Γ-centred mesh the value of *W*(***q*** = 0) in Σᶜ is still the average over the neighbouring mesh points (the fitted charges of the model enter *W* as well, the value at ***q*** = 0 does not change otherwise): for hBN the odd meshes *N* = 9 to 17 lie 35 to 9 meV below the neighbouring even meshes with the current CP2K master and 18 to 6 meV with the pull request.
+- Distance from the converged value over the odd meshes *N* = 9 to 17: smaller with the pull request for 4 of 16 materials (PtS₂, SiC, SnS₂, hBN), the same within 2 meV for 6 of 16, larger for 6 of 16 (HfSe₂, ZrSe₂, PtSe₂, MoTe₂, WSe₂, WTe₂). The larger distances are 2 to 4 meV larger: on the even meshes the VBM of these materials approaches the converged value from above, and the values of the current CP2K master on odd meshes, which are too low against the even meshes, are for that reason nearer to the converged value (WSe₂ on *N* = 11: +2 meV against +11 meV; even meshes *N* = 10 and 12: +7 and +5 meV).
+
+### G₀W₀ CBM
+
+![](2d_materials/fig_2d_cbm_vs_kmesh.png)
+
+- Distance of the odd meshes from the curve through the even meshes: smaller with the pull request for 5 of 16 materials (HfS₂, ZrS₂, SnS₂, SnSe₂, SiC), the same within 2 meV for 9 of 16, larger for 2 of 16 (PtS₂ 6 → 10 meV, PtSe₂ 7 → 11 meV).
+- For the six 2H monolayers the CBM of the two codes agrees within 3 meV on every mesh.
+- For SnS₂, SnSe₂, HfS₂ and ZrS₂ the odd meshes lie 2 to 10 meV above the neighbouring even meshes with the current CP2K master (*N* = 9 to 17) and within 3 meV of them with the pull request.
+- hBN: the CBM on odd meshes is 15 to 30 meV above the neighbouring even meshes with both codes (*N* = 9 to 17); this is the offset from *W*(***q*** = 0) in Σᶜ. PtS₂ and PtSe₂ on *N* = 13 and 17 are 12 to 18 meV below the converged value with both codes.
+- Distance from the converged value over the odd meshes *N* = 9 to 17: smaller with the pull request for 2 of 16 materials, the same within 2 meV for 10 of 16, larger for 4 of 16 (HfSe₂, PtS₂, PtSe₂, ZrSe₂).
+
+### G₀W₀ gap
+
+![](2d_materials/fig_2d_gap_vs_kmesh.png)
+
+- Distance of the odd meshes from the curve through the even meshes: smaller with the pull request for 14 of 16 materials, the same within 2 meV for 1 of 16 (SnSe₂), larger for 1 of 16 (PtSe₂, 7 → 16 meV).
+- With the current CP2K master, the gap on an odd mesh lies above the curve through the even meshes. With the pull request it lies on that curve or a few meV below it for the Mo, W, Hf and Zr monolayers: HfS₂ on *N* = 9, 11, 13 is 30, 18, 12 meV above the mean of the two neighbouring even meshes with the current CP2K master and 4 meV with the pull request; MoS₂ is 20, 3, 3 meV above with the current CP2K master, and 4 meV above, 5 and 3 meV below with the pull request.
+- Distance from the converged value over the odd meshes *N* = 9 to 17: smaller with the pull request for 4 of 16 materials (PtS₂, SiC, SnS₂, hBN), the same within 2 meV for 2 of 16 (HfS₂, SnSe₂), larger for 10 of 16 (the six 2H monolayers, HfSe₂, ZrS₂, ZrSe₂, PtSe₂). The gap on the even meshes rises with *N* towards the converged value, so the odd-mesh values of the current CP2K master, which are too high against the even meshes, are nearer to the converged value: the error of Σˣ on odd meshes partly cancelled the slow convergence with *N*. Example, ZrSe₂ on *N* = 9 and 11: 24 and 4 meV below the converged value with the current CP2K master, 47 and 18 meV with the pull request; the even meshes *N* = 8, 10, 12 are 55, 28, 12 meV below.
+- On 7×7×1 the gap with the pull request is 23 to 53 meV lower than with the current CP2K master for all 16 materials and, except for hBN, further from the converged value.
+- hBN and SiC keep an offset between odd and even meshes with the pull request: hBN 43 meV on *N* = 9 and 22 meV on *N* = 17 (current CP2K master: 65 and 25 meV), SiC 29 and 6 meV (48 and 10 meV). It comes from Σᶜ: the fitted charges of the model enter *W* as well, but on a Γ-centred mesh the value of *W*(***q*** = 0) is still the average over the nearest mesh points around Γ, and in 2D *W*(***q***) changes near Γ on a length in ***q*** that is shorter than the spacing of these meshes. Two alternatives for *W*(***q*** = 0), the exact value and a linear extrapolation in |***q***| from the two nearest rings of mesh points, were tested for hBN and were not better; they are not part of the pull request.
+
+The counts and the mean distances of every material are in `2d_materials/odd_mesh_deviation_counts.txt`.
+
 ## Files
 
 - `runs/<system>/template.inp`: input of the system with `KMESH` as placeholder (`H2_monolayer`, `H2_bilayer`, `hBN_monolayer`, `MoS2_monolayer`).
@@ -56,3 +115,8 @@ The G₀W₀ band gap of the slabs still differs between odd and even *N* with t
 - `table_of_all_test_cases.md`: the same values for the 77 meshes that were run with both codes.
 - `fig_slab_hf_vbm_vs_kmesh.png` (and `.pdf`): the figure above.
 - `scripts/`: `run_series.sh` runs one series of meshes, `hfk2.sh` reads the Hartree-Fock band edges from the band structure files, `collect.sh` writes `results.csv`, `plot_slab_hf_vbm.py` draws the figure and `table_of_all_test_cases.py` writes the table.
+- `2d_materials/results_2d.txt`: material, code (`m2` = current CP2K master, `f2` = pull request), *N*, G₀W₀ VBM, CBM and gap, Hartree-Fock VBM and CBM in eV of all 416 runs of the sixteen 2D materials.
+- `2d_materials/odd_mesh_deviation_counts.txt`: for every material and both codes, the mean distance of the odd meshes *N* = 9 to 17 from the converged value and from the curve through the even meshes, and the counts.
+- `2d_materials/fig_2d_hf_vbm_vs_kmesh.png`, `fig_2d_hf_cbm_vs_kmesh.png`, `fig_2d_vbm_vs_kmesh.png`, `fig_2d_cbm_vs_kmesh.png`, `fig_2d_gap_vs_kmesh.png` (and `.pdf`): the figures of the sixteen 2D materials.
+- `2d_materials/runs/<material>.tar.gz`: `<material>/template.inp` (input with `KMESH` as placeholder) and, for both codes and every *N*, the output `gw.out` and the band structure file `bandstructure_SCF_and_G0W0` (`<material>/m2/k<N>/`, `<material>/f2/k<N>/`).
+- `2d_materials/scripts/`: `make_inputs.py` with `header.inp` writes the inputs, `run_login.sh`, `run_login_otus.sh` and `job.sh` run one series of meshes, `collect_2d.sh` writes `results_2d.txt` and `plot_2d.py` draws the figures.

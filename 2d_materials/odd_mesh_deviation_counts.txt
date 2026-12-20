@@ -1,0 +1,15 @@
+# mean |E(N) - E_conv| over odd N = 9,11,13,15,17 in meV, E_conv = mean of N = 16, 18 of the same code; current CP2K master / this PR; 'better' = PR lower by more than 2 meV
+gap better 4 same 2 worse 10 of 16 | HfS2:7/7 HfSe2:7/14 MoS2:3/6 MoSe2:3/6 MoTe2:2/6 PtS2:13/9 PtSe2:7/19 SiC:15/6 SnS2:16/7 SnSe2:5/6 WS2:6/8 WSe2:5/8 WTe2:5/9 ZrS2:5/8 ZrSe2:8/15 hBN:42/34
+vbm better 4 same 6 worse 6 of 16 | HfS2:4/3 HfSe2:4/7 MoS2:2/4 MoSe2:2/4 MoTe2:2/4 PtS2:11/5 PtSe2:3/5 SiC:8/3 SnS2:11/6 SnSe2:4/5 WS2:3/5 WSe2:3/5 WTe2:3/6 ZrS2:3/4 ZrSe2:4/7 hBN:16/9
+cbm better 2 same 10 worse 4 of 16 | HfS2:3/4 HfSe2:4/7 MoS2:2/2 MoSe2:2/2 MoTe2:2/2 PtS2:7/10 PtSe2:9/14 SiC:6/3 SnS2:5/3 SnSe2:3/3 WS2:2/3 WSe2:3/3 WTe2:3/3 ZrS2:2/4 ZrSe2:5/8 hBN:25/24
+hf_vbm better 9 same 7 worse 0 of 16 | HfS2:11/1 HfSe2:20/9 MoS2:7/5 MoSe2:6/4 MoTe2:6/5 PtS2:9/3 PtSe2:9/3 SiC:6/3 SnS2:8/5 SnSe2:7/6 WS2:10/9 WSe2:10/8 WTe2:13/12 ZrS2:13/3 ZrSe2:58/47 hBN:7/3
+hf_cbm better 7 same 6 worse 3 of 16 | HfS2:6/1 HfSe2:12/6 MoS2:5/5 MoSe2:5/4 MoTe2:23/20 PtS2:11/17 PtSe2:10/13 SiC:8/11 SnS2:4/2 SnSe2:6/0 WS2:9/9 WSe2:6/5 WTe2:13/13 ZrS2:6/0 ZrSe2:11/5 hBN:5/2
+# converged value E_conv: PR minus current CP2K master (meV)
+gap HfS2:0 HfSe2:0 MoS2:0 MoSe2:-1 MoTe2:-0 PtS2:-1 PtSe2:0 SiC:0 SnS2:0 SnSe2:0 WS2:-0 WSe2:-0 WTe2:0 ZrS2:0 ZrSe2:0 hBN:1
+hf_vbm HfS2:-1 HfSe2:0 MoS2:0 MoSe2:1 MoTe2:1 PtS2:-1 PtSe2:0 SiC:0 SnS2:1 SnSe2:1 WS2:0 WSe2:1 WTe2:-1 ZrS2:0 ZrSe2:0 hBN:-1
+# distance of the odd meshes from the curve through the even meshes: mean |E(N) - (E(N-1)+E(N+1))/2| over N = 9,11,13,15,17 in meV; current CP2K master / this PR; 'better' = PR lower by more than 2 meV
+gap better 14 same 1 worse 1 of 16 | HfS2:15/4 HfSe2:13/2 MoS2:7/3 MoSe2:5/2 MoTe2:5/2 PtS2:12/10 PtSe2:7/16 SiC:22/13 SnS2:12/5 SnSe2:8/8 WS2:9/5 WSe2:8/4 WTe2:6/4 ZrS2:13/2 ZrSe2:12/3 hBN:41/32
+vbm better 13 same 2 worse 1 of 16 | HfS2:9/3 HfSe2:10/2 MoS2:5/2 MoSe2:4/2 MoTe2:4/2 PtS2:8/4 PtSe2:3/5 SiC:12/6 SnS2:7/5 SnSe2:8/8 WS2:6/2 WSe2:6/2 WTe2:5/2 ZrS2:9/2 ZrSe2:11/4 hBN:18/10
+cbm better 5 same 9 worse 2 of 16 | HfS2:6/1 HfSe2:3/1 MoS2:2/2 MoSe2:1/1 MoTe2:1/1 PtS2:6/10 PtSe2:7/11 SiC:10/7 SnS2:5/2 SnSe2:4/1 WS2:3/2 WSe2:2/2 WTe2:2/2 ZrS2:4/1 ZrSe2:2/3 hBN:23/21
+hf_vbm better 14 same 2 worse 0 of 16 | HfS2:22/13 HfSe2:44/34 MoS2:14/7 MoSe2:13/6 MoTe2:13/6 PtS2:8/4 PtSe2:8/4 SiC:11/3 SnS2:7/9 SnSe2:8/10 WS2:17/10 WSe2:17/10 WTe2:18/13 ZrS2:27/17 ZrSe2:65/54 hBN:10/1
+hf_cbm better 10 same 6 worse 0 of 16 | HfS2:13/7 HfSe2:27/21 MoS2:8/7 MoSe2:7/6 MoTe2:27/24 PtS2:13/14 PtSe2:15/14 SiC:3/1 SnS2:5/1 SnSe2:10/3 WS2:11/10 WSe2:7/3 WTe2:13/13 ZrS2:12/5 ZrSe2:26/20 hBN:5/2
