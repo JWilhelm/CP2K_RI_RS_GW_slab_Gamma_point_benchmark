@@ -1,0 +1,33 @@
+ 
+  kpoint:       1             coordinate:     0.0000    0.0000    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     2 level(s), Padé fallback for     0 level(s); smallest relative Pick eigenvalue -2.48E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     1         -12.622          -0.061         -14.242         -10.204          -16.720  *
+    2 (vir)     1           9.322          -0.803          -4.216         -12.196           16.499  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ 
+  kpoint:       2             coordinate:     0.1667    0.1667    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     2 level(s), Padé fallback for     0 level(s); smallest relative Pick eigenvalue -1.99E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     2         -11.778          -0.045         -16.272         -10.814          -17.281  *
+    2 (vir)     2           6.623          -0.167          -4.218         -11.487           13.725  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ 
+  kpoint:       3             coordinate:     0.3333    0.3333    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     2 level(s), Padé fallback for     0 level(s); smallest relative Pick eigenvalue -1.61E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     3         -10.830          -0.061         -18.433         -11.564          -17.761  *
+    2 (vir)     3           2.979           0.221          -4.007         -10.417            9.611  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)

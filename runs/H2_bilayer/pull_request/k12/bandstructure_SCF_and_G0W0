@@ -1,0 +1,39 @@
+ 
+  kpoint:       1             coordinate:     0.0000    0.0000    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     0 level(s), Padé fallback for     4 level(s); smallest relative Pick eigenvalue -2.81E-03
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     1         -12.854           0.051         -14.156         -10.056          -16.903  *
+    2 (occ)     1         -12.391           0.092         -15.395         -10.375          -17.318  *
+    3 (vir)     1           9.170          -0.943          -4.142         -12.150           16.236  *
+    4 (vir)     1           9.468          -0.977          -4.216         -12.252           16.528  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ 
+  kpoint:       2             coordinate:     0.1667    0.1667    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     0 level(s), Padé fallback for     4 level(s); smallest relative Pick eigenvalue -4.97E-04
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     2         -11.970           0.021         -15.451         -10.674          -16.726  *
+    2 (occ)     2         -11.590           0.068         -16.669         -10.976          -17.216  *
+    3 (vir)     2           6.395          -0.242          -4.096         -11.417           13.473  *
+    4 (vir)     2           6.847          -0.261          -4.203         -11.567           13.950  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ 
+  kpoint:       3             coordinate:     0.3333    0.3333    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     0 level(s), Padé fallback for     4 level(s); smallest relative Pick eigenvalue -5.07E-04
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     3         -10.971          -0.045         -16.523         -11.443          -16.096  *
+    2 (occ)     3         -10.695           0.000         -17.646         -11.708          -16.633  *
+    3 (vir)     3           2.658           0.069          -3.945         -10.311            9.093  *
+    4 (vir)     3           3.301           0.054          -4.119         -10.531            9.768  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)

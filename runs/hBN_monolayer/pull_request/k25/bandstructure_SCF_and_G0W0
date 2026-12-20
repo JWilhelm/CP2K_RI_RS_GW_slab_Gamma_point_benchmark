@@ -1,0 +1,51 @@
+ 
+  kpoint:       1             coordinate:     0.0000    0.0000    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     8 level(s), Padé fallback for     0 level(s); smallest relative Pick eigenvalue -5.37E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     1         -23.457           8.046         -24.895         -15.845          -24.461  *
+    2 (occ)     1         -11.223           2.839         -14.077         -13.079           -9.381
+    3 (occ)     1          -7.368           3.498         -23.180         -18.263           -8.787
+    4 (occ)     1          -7.368           3.156         -22.107         -18.263           -8.057
+    5 (vir)     1           6.468          -7.313          -8.813         -16.321            6.664
+    6 (vir)     1           7.275          -4.459          -7.640         -15.267           10.444  *
+    7 (vir)     1           7.649          -4.770         -10.262         -15.545            8.162  *
+    8 (vir)     1           7.649          -4.633          -7.461         -15.545           11.100  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ 
+  kpoint:       2             coordinate:     0.1667    0.1667    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     8 level(s), Padé fallback for     0 level(s); smallest relative Pick eigenvalue -4.20E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     2         -22.007           7.897         -25.394         -16.294          -23.211  *
+    2 (occ)     2         -11.621           4.907         -23.498         -16.758          -13.453
+    3 (occ)     2         -10.098           4.101         -22.465         -16.960          -11.502
+    4 (occ)     2          -9.052           3.084         -16.573         -14.385           -8.157
+    5 (vir)     2           3.314          -5.749          -8.625         -15.204            4.144  *
+    6 (vir)     2           9.517          -5.550          -8.212         -15.421           11.175  *
+    7 (vir)     2          11.199          -6.067          -7.880         -16.494           13.746  *
+    8 (vir)     2          14.423          -6.470          -8.222         -17.183           16.913  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ 
+  kpoint:       3             coordinate:     0.3333    0.3333    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     8 level(s), Padé fallback for     0 level(s); smallest relative Pick eigenvalue -3.13E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     3         -20.018           8.050         -27.403         -17.604          -21.768  *
+    2 (occ)     3         -14.083           4.290         -20.033         -15.332          -14.495  *
+    3 (occ)     3         -13.287           5.757         -23.808         -15.659          -15.679  *
+    4 (occ)     3          -5.405           3.557         -22.367         -18.097           -6.118
+    5 (vir)     3          -0.816          -4.124          -6.107         -11.833            0.787
+    6 (vir)     3          13.197          -7.854          -9.049         -17.427           13.721  *
+    7 (vir)     3          14.855          -7.161          -6.673         -15.588           16.609  *
+    8 (vir)     3          18.490          -7.442          -7.585         -18.119           21.582  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
