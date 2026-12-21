@@ -2,10 +2,9 @@
 
 ## Current benchmark: band edges on a dense band path (21 Dec 2026)
 
-This section belongs to the current version of https://github.com/cp2k/cp2k/pull/7161. The pull request now has two parts:
+This section belongs to the current version of https://github.com/cp2k/cp2k/pull/7161. The pull request changes one thing: RI-RS GW with k-points runs on the Γ-centred k mesh of the size of the SCF mesh. Before, it ran on the SCF mesh itself; an even Monkhorst-Pack mesh is shifted and does not contain ***q*** = 0, where *V*(***q***) and *W*(***q***) are singular, and the Γ-point model can treat this singularity only when ***q*** = 0 is a mesh point. So band energies alternated between even and odd *N*, in 2D and in 3D. RI-RS RPA keeps the SCF mesh, and tensor-based GW is not affected.
 
-- RI-RS GW with k-points runs on the Γ-centred k mesh of the size of the SCF mesh. Before, it ran on the SCF mesh itself; an even Monkhorst-Pack mesh does not contain ***q*** = 0, where *V*(***q***) and *W*(***q***) are singular, so band energies alternated between even and odd *N*, in 2D and in 3D.
-- For slabs (`PERIODIC XY`), the Gaussian model of this singularity carries the charges of the RI-fitted densities, and *V*(***q*** = 0) is used in full instead of the average over the neighbouring mesh points. *W*(***q*** = 0) is still that average.
+The slab Γ-point model with the charges of the RI-fitted densities and *V*(***q*** = 0) used in full, a part of earlier versions of this pull request, is in the current CP2K master since https://github.com/cp2k/cp2k/pull/7185.
 
 Why the earlier figures of this repository (folder `2d_materials/`, unchanged) jumped: there, the band edges were the extrema over the band path and also over the *N*×*N* mesh points. Extrema that lie off the symmetry points were hit by some meshes only: the valence band maximum of SnS₂ and SnSe₂ on a ring along Γ-M, the conduction band minimum of PtS₂ and PtSe₂ along Γ-M, and the Hartree-Fock valence band of ZrSe₂ and HfSe₂ with its maximum next to Γ. This is an effect of the evaluation, not of the self-energy. Now the band edges are read from a dense band path only (24 points per segment, Γ-M-K-Γ in 2D, L-Γ-X in 3D), the same k points for every *N*.
 
@@ -14,18 +13,31 @@ Why the earlier figures of this repository (folder `2d_materials/`, unchanged) j
 - Fixed before the runs: the 16 monolayers MoS₂, MoSe₂, MoTe₂, WS₂, WSe₂, WTe₂, SnS₂, SnSe₂, HfS₂, HfSe₂, ZrS₂, ZrSe₂, PtS₂, PtSe₂, hBN and SiC on *N*×*N*×1 with *N* = 6, ..., 18, and bulk Si and MgO on *N*×*N*×*N* with *N* = 4, ..., 8.
 - G₀W₀@PBE, aug-DZVP-MOLOPT-GTH tier-2 basis sets, GTH pseudopotentials.
 - Every mesh with both codes: (16 × 13 + 2 × 5) × 2 = 436 runs. All 436 finished, and no result was removed.
-- "Current CP2K master": CP2K built from the current CP2K master.
-- "This pull request": the GW code of the pull request. The build used for the runs differs from the final pull request only in that RI-RS RPA also used the Γ-centred mesh; the GW results are identical.
+- "Current CP2K master" (code `m7`): CP2K built from the current CP2K master, which includes #7185.
+- "This pull request" (code `p7`): the current CP2K master with this pull request on top.
+
+Two checks of the runs:
+
+- On odd *N* both codes give identical band edges in all runs (largest difference 0 meV), as expected: an odd Monkhorst-Pack mesh is Γ-centred already.
+- The band edges of this pull request agree within 1 meV, in all runs, with those of its earlier version, which contained the slab Γ-point model itself. So the slab Γ-point model of #7185 gives the same numbers.
 
 ### Results
 
 ![](band_edges_on_dense_path/fig_hf_vbm_vs_kmesh.png)
 
-With this pull request the curves no longer alternate between even and odd *N* (in Si much less); the Mo and W dichalcogenides keep, with both codes, a pattern of period 3 at small *N*, because K is a mesh point only when *N* is a multiple of 3. The Hartree-Fock valence band maximum (*ε*_PBE + Σˣ − *v*_xc, no Σᶜ) is closer to its value on the two largest meshes in 12 of 18 materials (mean distance over *N* = 6 to 13 in 2D and *N* = 4 to 6 in 3D; up to 2 meV counts as equal).
+With this pull request the even/odd alternation of the Hartree-Fock band edges (*ε*_PBE + Σˣ − *v*_xc, no Σᶜ) that the missing ***q*** = 0 caused is gone. What remains at small *N* depends on whether the mesh contains the k point of the band edge. A Γ-centred mesh contains K when *N* is a multiple of 3 and M when *N* is even; the shifted even meshes of the current CP2K master contain neither. So where the band edges lie at K or M (Mo and W dichalcogenides: K; hBN: K; SiC: valence band maximum at K, conduction band minimum at M), the curves of this pull request are jagged at small *N* on even *N* too. Meshes that contain the k point of the band edge converge fast: the Hartree-Fock valence band maximum of MoS₂ is −6.422, −6.419, −6.419 and −6.420 eV on *N* = 9, 12, 15 and 18. On meshes without it, the band edge is interpolated between mesh points and approaches from above (MoS₂, *N* = 7, 8, 10, 11: −6.316, −6.364, −6.388, −6.406 eV).
+
+Which code is closer to the converged value is counted by `scripts/count_closer_to_converged.py`: the converged value is the mean of both codes on the two largest *N*, the distance is the mean absolute deviation over *N* = 6 to 13 in 2D and *N* = 4 to 6 in 3D, and a difference of the two distances below 2 meV counts as equal.
+
+| Quantity | this pull request closer | current CP2K master closer | equal |
+|---|---|---|---|
+| Hartree-Fock valence band maximum | 15 of 18 | 1 (PtS₂) | 2 (PtSe₂, WTe₂) |
+| Hartree-Fock conduction band minimum | 15 of 18 | 3 (PtS₂, PtSe₂, hBN) | 0 |
+| G₀W₀ gap | 4 (SiC, hBN, MgO, Si) | 6 (MoSe₂, MoTe₂, PtS₂, PtSe₂, SnSe₂, ZrSe₂) | 8 |
 
 ![](band_edges_on_dense_path/fig_gap_vs_kmesh.png)
 
-The G₀W₀ gap converges from below and, in 13 of 18 materials, more slowly than on the odd meshes of the current CP2K master. There, the errors of Σˣ and Σᶜ have opposite sign and cancel in part; with Σˣ corrected, the error of Σᶜ remains (*W*(***q*** = 0), not changed by this pull request). For the Mo and W monolayers both codes show a pattern of period 3 in *N* on small meshes, because K is a mesh point only when *N* is a multiple of 3.
+In the G₀W₀ gap the even/odd alternation caused by the missing ***q*** = 0 is gone as well (in Si a rest of a few meV), but the gap does not converge faster in every material; where the current CP2K master is closer, the mean distances differ by 2 to 13 meV. On the odd meshes nothing changes. For the even meshes we attribute this to a cancellation: with the current CP2K master the errors of Σˣ and Σᶜ have opposite sign and cancel in part. With this pull request Σˣ converges smoothly on even meshes too, and the slow convergence of Σᶜ remains (*W*(***q*** = 0) is an average over the neighbouring mesh points, not changed by this pull request), so the gap of most materials approaches its converged value from below (not hBN and Si, whose gap comes from above). In the Mo and W monolayers and in SiC the gap also depends at small *N* on whether K or M is a mesh point.
 
 Further figures: [G₀W₀ valence band maximum](band_edges_on_dense_path/fig_vbm_vs_kmesh.png), [G₀W₀ conduction band minimum](band_edges_on_dense_path/fig_cbm_vs_kmesh.png), [Hartree-Fock conduction band minimum](band_edges_on_dense_path/fig_hf_cbm_vs_kmesh.png).
 
@@ -44,12 +56,12 @@ Odd *N* gives identical values with both codes; the even meshes of the current C
 
 | File | Content |
 |---|---|
-| `results.txt` | material, code (`m2` = current CP2K master, `f2` = this pull request), *N*, G₀W₀ valence band maximum, conduction band minimum and gap, Hartree-Fock valence band maximum and conduction band minimum, in eV, of all 436 runs |
+| `results.txt` | material, code (`m7` = current CP2K master, `p7` = this pull request), *N*, G₀W₀ valence band maximum, conduction band minimum and gap, Hartree-Fock valence band maximum and conduction band minimum, in eV, of all 436 runs |
 | `fig_gap_vs_kmesh.png`, `fig_vbm_vs_kmesh.png`, `fig_cbm_vs_kmesh.png`, `fig_hf_vbm_vs_kmesh.png`, `fig_hf_cbm_vs_kmesh.png` | the five energies against *N* for all 18 materials |
 | `inputs/<material>_template.inp` | input of each material with `KMESH` as placeholder for *N* |
-| `scripts/` | `run_farm.sh` and `run_list.sh` run the meshes, `collect_band_edges_on_path.py` writes `results.txt`, `plot_band_edges_vs_kmesh.py` draws the figures |
-| `runs.tar.xz` | all inputs and outputs of the 436 runs |
-| `metal_check/results.txt` | code (`master` = current CP2K master, `pr4` = this pull request), *N*, plasma frequency in eV, lowest Hartree-Fock energy of the metallic band in eV |
+| `scripts/` | `run_farm.sh` and `run_list.sh` run the meshes, `collect_band_edges_on_path.py` writes `results.txt`, `plot_band_edges_vs_kmesh.py` draws the figures, `count_closer_to_converged.py` counts which code is closer to the converged value |
+| `runs.tar.xz` | input (`gw.inp`), output (`gw.out`) and band structure (`bandstructure_SCF_and_G0W0`) of each of the 436 runs: 1308 files |
+| `metal_check/results.txt` | code (`master` = current CP2K master, `pr` = this pull request), *N*, plasma frequency in eV, lowest Hartree-Fock energy of the metallic band in eV |
 
 ## Earlier benchmark: first version of the pull request
 

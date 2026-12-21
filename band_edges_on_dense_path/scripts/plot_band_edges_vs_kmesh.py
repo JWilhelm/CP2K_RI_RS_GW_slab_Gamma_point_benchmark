@@ -21,8 +21,8 @@ title = {"MoS2": "MoS$_2$", "MoSe2": "MoSe$_2$", "MoTe2": "MoTe$_2$", "WS2": "WS
          "WTe2": "WTe$_2$", "SnS2": "SnS$_2$", "SnSe2": "SnSe$_2$", "HfS2": "HfS$_2$", "HfSe2": "HfSe$_2$",
          "ZrS2": "ZrS$_2$", "ZrSe2": "ZrSe$_2$", "PtS2": "PtS$_2$", "PtSe2": "PtSe$_2$", "hBN": "hBN", "SiC": "SiC",
          "si": "Si (bulk)", "mgo": "MgO (bulk)"}
-style = {"m2": dict(ls="--", marker="o", mfc="white", color="C3", label="current CP2K master"),
-         "f2": dict(ls="-", marker="s", color="C0", label="this pull request")}
+style = {"m7": dict(ls="--", marker="o", mfc="white", color="C3", label="current CP2K master"),
+         "p7": dict(ls="-", marker="s", color="C0", label="this pull request")}
 for q, col in column.items():
     ncol, nrow = 4, 5
     fig, axes = plt.subplots(nrow, ncol, figsize=(7.0, 1.55 * nrow), squeeze=False)

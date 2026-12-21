@@ -17,5 +17,5 @@ for f in glob.glob(sys.argv[1]+'/*/*/k*/bandstructure_SCF_and_G0W0'):
     try: rows.append((m,c,int(k[1:]))+edges(f))
     except Exception as e: print('#FAILED',f,e,file=sys.stderr)
 print("# material code N  G0W0@PBE VBM CBM gap  HF@PBE VBM CBM (eV), band edges on the dense Γ-M-K-Γ path (2D) / L-Γ-X path (3D);")
-print("# code m2 = current CP2K master, f2 = this pull request")
+print("# code m7 = current CP2K master (with #7185), p7 = this pull request")
 for r in sorted(rows): print(f"{r[0]:7s} {r[1]} {r[2]:3d}"+''.join(f" {x:9.4f}" for x in r[3:]))
