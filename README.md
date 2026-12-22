@@ -1,8 +1,27 @@
 # Γ-point correction of periodic RI-RS G₀W₀ in CP2K for 2D slabs: convergence with the k mesh
 
-## Current benchmark: band edges on a dense band path (21 Dec 2026)
+## Current benchmark: G on a finer k mesh (22 Dec 2026)
 
-This section belongs to the current version of https://github.com/cp2k/cp2k/pull/7161. The pull request changes one thing: RI-RS GW with k-points runs on the Γ-centred k mesh of the size of the SCF mesh. Before, it ran on the SCF mesh itself; an even Monkhorst-Pack mesh is shifted and does not contain ***q*** = 0, where *V*(***q***) and *W*(***q***) are singular, and the Γ-point model can treat this singularity only when ***q*** = 0 is a mesh point. So band energies alternated between even and odd *N*, in 2D and in 3D. RI-RS RPA keeps the SCF mesh, and tensor-based GW is not affected.
+This section belongs to the current version of https://github.com/cp2k/cp2k/pull/7161. RI-RS GW runs on a Γ-centred k mesh, the Green's function G uses twice as many k points per periodic direction (slabs always, 3D only in the self-energy and only if the band path has points off the mesh), and for slabs *W*(***q*** = 0) is estimated from ***q*** points close to Γ while the Γ-point model is integrated over the Brillouin zone.
+
+![](refined_mesh_of_G/fig_gap_vs_kmesh_16_monolayers.png)
+
+The test set is the one of the section below: 16 monolayers and bulk Si and MgO, same inputs. Absolute difference between the G₀W₀ gap on *N*×*N*×1 and on 18×18×1 (same code), over all 16 monolayers, in meV:
+
+| *N* | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|
+| current CP2K master, mean | 77 | 64 | 28 | 21 | 12 | 14 | 6 | 7 |
+| current CP2K master, largest | 115 | 110 | 58 | 48 | 29 | 42 | 13 | 34 |
+| this pull request, mean | 7 | 6 | 4 | 3 | 2 | 2 | 1 | 1 |
+| this pull request, largest | 19 | 17 | 12 | 8 | 6 | 4 | 4 | 2 |
+
+On 18×18×1 the gaps of both codes agree within 6 meV. Not finished yet with this version (still running, no failed run): most monolayers on *N* = 14 to 17, Si on *N* = 6 to 8 and MgO. The run times in the outputs come from different nodes and cannot be compared directly.
+
+Files in `refined_mesh_of_G/`: `gaps.txt` (material, code, then *N*:gap in eV; `m7` = current CP2K master, `p7` = earlier version of this pull request, `fx` = this pull request; `hBNz30` = hBN with 30 Å cell height), `runs.tar.xz` (input, output and band structure of every finished `fx` run), `scripts/plot_gaps.py` (figure). The runs of `m7` and `p7` are in `band_edges_on_dense_path/runs.tar.xz`.
+
+## Earlier version of the pull request: band edges on a dense band path (21 Dec 2026)
+
+This section describes an earlier version of https://github.com/cp2k/cp2k/pull/7161 (Γ-centred mesh only), called "this pull request" in this section. It changed one thing: RI-RS GW with k-points runs on the Γ-centred k mesh of the size of the SCF mesh. Before, it ran on the SCF mesh itself; an even Monkhorst-Pack mesh is shifted and does not contain ***q*** = 0, where *V*(***q***) and *W*(***q***) are singular, and the Γ-point model can treat this singularity only when ***q*** = 0 is a mesh point. So band energies alternated between even and odd *N*, in 2D and in 3D. RI-RS RPA keeps the SCF mesh, and tensor-based GW is not affected.
 
 The slab Γ-point model with the charges of the RI-fitted densities and *V*(***q*** = 0) used in full, a part of earlier versions of this pull request, is in the current CP2K master since https://github.com/cp2k/cp2k/pull/7185.
 
