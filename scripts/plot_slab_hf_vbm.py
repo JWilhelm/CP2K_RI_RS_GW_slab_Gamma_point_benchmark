@@ -37,7 +37,7 @@ for ax, (s, title, major, ylim), lab in zip(axes.flat, panels, "abcd"):
     ax.grid(True, which="major", color="0.85", linewidth=0.5)
     ax.grid(True, which="minor", color="0.93", linewidth=0.4)
     ax.set_axisbelow(True)
-    ax.set_xlabel(r"$k$ mesh $N$ ($N\times N\times 1$)")
+    ax.set_xlabel(r"$k$ mesh $N$ ($N\times N$)")
     ax.set_ylabel(r"$E_\mathrm{HF}^\mathrm{VBM}(\Gamma) - E_\mathrm{ref}$ (meV)")
     ax.text(0.02, 0.97, f"({lab}) {title}", transform=ax.transAxes, va="top", ha="left")
     ax.legend(loc="upper right", frameon=True, fancybox=False, edgecolor="black", facecolor="white",

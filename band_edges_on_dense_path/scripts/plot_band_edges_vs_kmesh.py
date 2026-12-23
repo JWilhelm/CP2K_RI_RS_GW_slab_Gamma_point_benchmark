@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 
-here = sys.path[0]
+here = sys.path[0] + "/.."
 plt.rcParams.update({"font.size": 8, "mathtext.fontset": "dejavusans"})
 column = {"vbm": 3, "cbm": 4, "gap": 5, "hf_vbm": 6, "hf_cbm": 7}
 label = {"vbm": r"$E_\mathrm{VBM}$", "cbm": r"$E_\mathrm{CBM}$", "gap": r"$E_\mathrm{gap}$",
@@ -56,7 +56,7 @@ for q, col in column.items():
         ax.set_ylabel(rf"{label[q]} $-$ ({ref:.1f} eV) (meV)", fontsize=6.5)
         if i >= len(title) - ncol:
             ax.set_xlabel(r"$k$ mesh $N$ ($N\times N\times N$)" if m in ("si", "mgo") else
-                          r"$k$ mesh $N$ ($N\times N\times 1$)", fontsize=7)
+                          r"$k$ mesh $N$ ($N\times N$)", fontsize=7)
         ax.grid(True, which="major", color="0.85", linewidth=0.5)
         ax.grid(True, which="minor", color="0.93", linewidth=0.4)
         ax.set_axisbelow(True)
