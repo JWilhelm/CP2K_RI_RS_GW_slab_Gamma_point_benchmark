@@ -6,7 +6,7 @@ This section belongs to the current version of https://github.com/cp2k/cp2k/pull
 
 ![](refined_mesh_of_G/fig_gap_vs_kmesh_16_monolayers.png)
 
-The test set is the one of the section below: 16 monolayers and bulk Si and MgO, same inputs. Absolute difference between the G₀W₀ gap on *N*×*N*×1 and on 18×18×1 (same code), over all 16 monolayers, in meV:
+The test set is the one of the section below: 16 monolayers (periodic in x and y, so the k mesh is *N*×*N*) and bulk Si and MgO, same inputs. Absolute difference between the G₀W₀ gap on *N*×*N* and on 18×18 (same code), over all 16 monolayers, in meV:
 
 | *N* | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,9 +15,9 @@ The test set is the one of the section below: 16 monolayers and bulk Si and MgO,
 | this pull request, mean | 7 | 6 | 4 | 3 | 2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
 | this pull request, largest | 19 | 17 | 12 | 8 | 6 | 4 | 4 | 2 | 2 | 1 | 1 | 1 |
 
-On 18×18×1 the gaps of both codes agree within 6 meV. All 208 runs of the monolayers (16 materials, *N* = 6 to 18) finished.
+On 18×18 the gaps of both codes agree within 6 meV. All 208 runs of the monolayers (16 materials, *N* = 6 to 18) finished.
 
-The valence band maximum (VBM) and the conduction band minimum (CBM) converge in the same way. Absolute difference from 18×18×1 (same code), mean / largest over the 16 monolayers, in meV:
+The valence band maximum (VBM) and the conduction band minimum (CBM) converge in the same way. Absolute difference from 18×18 (same code), mean / largest over the 16 monolayers, in meV:
 
 | *N* | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -53,7 +53,7 @@ Why the earlier figures of this repository (folder `2d_materials/`, unchanged) j
 
 ### Test set and code versions
 
-- Fixed before the runs: the 16 monolayers MoS₂, MoSe₂, MoTe₂, WS₂, WSe₂, WTe₂, SnS₂, SnSe₂, HfS₂, HfSe₂, ZrS₂, ZrSe₂, PtS₂, PtSe₂, hBN and SiC on *N*×*N*×1 with *N* = 6, ..., 18, and bulk Si and MgO on *N*×*N*×*N* with *N* = 4, ..., 8.
+- Fixed before the runs: the 16 monolayers MoS₂, MoSe₂, MoTe₂, WS₂, WSe₂, WTe₂, SnS₂, SnSe₂, HfS₂, HfSe₂, ZrS₂, ZrSe₂, PtS₂, PtSe₂, hBN and SiC on *N*×*N* with *N* = 6, ..., 18, and bulk Si and MgO on *N*×*N*×*N* with *N* = 4, ..., 8.
 - G₀W₀@PBE, aug-DZVP-MOLOPT-GTH tier-2 basis sets, GTH pseudopotentials.
 - Every mesh with both codes: (16 × 13 + 2 × 5) × 2 = 436 runs. All 436 finished, and no result was removed.
 - "Current CP2K master" (code `m7`): CP2K built from the current CP2K master, which includes #7185.
@@ -110,7 +110,7 @@ Odd *N* gives identical values with both codes; the even meshes of the current C
 
 The rest of this README describes the earlier benchmark of the first version of the pull request (slab charges and *V*(***q*** = 0) only, band edges also taken on the mesh points); its files are unchanged.
 
-This repository contains all inputs, outputs and scripts of the benchmark for a CP2K pull request that changes the Γ-point (*q* → 0) correction of periodic RI-RS G₀W₀ with k-points (`&PROPERTIES &BANDSTRUCTURE &GW` with `&RI_RS`) for 2D slabs (`PERIODIC XY`). The pull request builds on https://github.com/cp2k/cp2k/pull/7104, which introduced a periodic Gaussian model for this correction. The benchmark tests how the exchange self-energy Σˣ of four slabs depends on the k mesh *N*×*N*×1, with the current CP2K master and with the pull request. A second test set of sixteen 2D materials with realistic settings (section "Sixteen 2D materials with realistic settings") compares the Hartree-Fock and G₀W₀ band edges and the G₀W₀ gap of both codes.
+This repository contains all inputs, outputs and scripts of the benchmark for a CP2K pull request that changes the Γ-point (*q* → 0) correction of periodic RI-RS G₀W₀ with k-points (`&PROPERTIES &BANDSTRUCTURE &GW` with `&RI_RS`) for 2D slabs (`PERIODIC XY`). The pull request builds on https://github.com/cp2k/cp2k/pull/7104, which introduced a periodic Gaussian model for this correction. The benchmark tests how the exchange self-energy Σˣ of four slabs depends on the k mesh *N*×*N*, with the current CP2K master and with the pull request. A second test set of sixteen 2D materials with realistic settings (section "Sixteen 2D materials with realistic settings") compares the Hartree-Fock and G₀W₀ band edges and the G₀W₀ gap of both codes.
 
 With the current CP2K master, Σˣ of a slab converges slowly with *N*, and on Γ-centred meshes (odd *N*) it alternates against even *N*. There are two causes, and the pull request removes both:
 
@@ -125,20 +125,20 @@ Not changed by the pull request: 3D crystals (they keep the exact charges, becau
 
 - Four 2D systems: an H₂ monolayer, an H₂ bilayer, an hBN monolayer and a MoS₂ monolayer.
 - How the set was chosen: the H₂ monolayer is the kind of system of the 2D regtests in `QS/regtest-gw-realspace-kp`; the H₂ bilayer, hBN and MoS₂ were added as a thicker slab, a polar insulator and a semiconductor with a transition metal.
-- k meshes *N*×*N*×1 with *N* = 3, 4, ..., 16 and 20, 21, 24, 25, 32, 33 (H₂ monolayer: 30, 31 instead of 32, 33). Odd *N* is a Γ-centred mesh, even *N* is not. The H₂ monolayer was also run on *N* = 17, 18, 19 with the current CP2K master.
+- k meshes *N*×*N* with *N* = 3, 4, ..., 16 and 20, 21, 24, 25, 32, 33 (H₂ monolayer: 30, 31 instead of 32, 33). Odd *N* is a Γ-centred mesh, even *N* is not. The H₂ monolayer was also run on *N* = 17, 18, 19 with the current CP2K master.
 - Meshes run with one code only: hBN on *N* = 3, 4 and the H₂ bilayer on *N* = 3 (pull request only), and the H₂ monolayer on *N* = 17, 18, 19 (current CP2K master only). `results.csv` contains them; the table of all test cases lists only the 77 meshes with both codes.
 - In total 160 runs: 80 with the current CP2K master and 80 with the pull request. Every run that was started finished, and no result was removed.
 
 ## Code versions
 
-- "Current CP2K master": the runs were made with the code of https://github.com/cp2k/cp2k/pull/7104 before it was merged. The current CP2K master contains this code. As a check, hBN and MoS₂ on 9×9×1 and 12×12×1 were repeated with the current CP2K master and give identical Hartree-Fock values.
+- "Current CP2K master": the runs were made with the code of https://github.com/cp2k/cp2k/pull/7104 before it was merged. The current CP2K master contains this code. As a check, hBN and MoS₂ on 9×9 and 12×12 were repeated with the current CP2K master and give identical Hartree-Fock values.
 - "Pull request": the changes of the pull request applied to that same code. The same check with the pull request on top of the current CP2K master again gives identical values.
 
 All runs were made on Noctua 2 (PC2 Paderborn) with 2 MPI ranks and 1 thread per rank.
 
 ## Settings
 
-G₀W₀@PBE with small settings, so that meshes up to 33×33×1 are cheap: SZV basis sets (SZV-GTH for H₂, SZV-MOLOPT-SR-GTH for hBN and MoS₂), GTH-PBE pseudopotentials, RI basis from `AUTO_RI` with `RI_AO_RATIO 3`, real-space grid with `RS_AO_RATIO 3`, 8 time and frequency points, `CUTOFF 250` (H₂) or `300` (hBN, MoS₂), `PERIODIC XY` with the analytic Poisson solver. The cell height is 8 Å (H₂ monolayer), 14 Å (H₂ bilayer) and 15 Å (hBN, MoS₂). The input of each system is `runs/<system>/template.inp` with `KMESH` as placeholder for *N*.
+G₀W₀@PBE with small settings, so that meshes up to 33×33 are cheap: SZV basis sets (SZV-GTH for H₂, SZV-MOLOPT-SR-GTH for hBN and MoS₂), GTH-PBE pseudopotentials, RI basis from `AUTO_RI` with `RI_AO_RATIO 3`, real-space grid with `RS_AO_RATIO 3`, 8 time and frequency points, `CUTOFF 250` (H₂) or `300` (hBN, MoS₂), `PERIODIC XY` with the analytic Poisson solver. The cell height is 8 Å (H₂ monolayer), 14 Å (H₂ bilayer) and 15 Å (hBN, MoS₂). The input of each system is `runs/<system>/template.inp` with `KMESH` as placeholder for *N*.
 
 The quantity shown is the Hartree-Fock energy of the highest occupied band at Γ, *ε*_PBE + Σˣ − *v*_xc, in eV ("HF VBM at Γ"). It contains Σˣ and no Σᶜ, so it shows the convergence of Σˣ alone. It is read from the file `bandstructure_SCF_and_G0W0` of each run.
 
@@ -150,13 +150,13 @@ The figure shows the HF VBM at Γ against *N* for *N* ≥ 5, in meV relative to 
 
 - With the pull request, odd and even meshes lie on one curve. From *N* = 12 on, every value of all four systems is within 3 meV of the value on the largest mesh, and from *N* = 20 on within 1 meV.
 - With the current CP2K master, the values on the largest meshes (*N* = 24 to 33) are still 2–25 meV away from this limit, and odd and even *N* differ by 3–13 meV. Example, H₂ monolayer on *N* = 30 / 31: −16.372 / −16.382 eV with the current CP2K master, −16.366 / −16.365 eV with the pull request. hBN on *N* = 32 / 33: −11.204 / −11.194 eV against −11.213 / −11.213 eV.
-- Both codes approach the same limit; the current CP2K master does so slowly, with an error of order 1/*N*. The H₂ monolayer on 15×15×1 is 46 meV from the limit with the current CP2K master and 1 meV with the pull request.
-- The even meshes change as well, because the charges of the model enter on every mesh (H₂ monolayer on 16×16×1: 13 meV from the limit with the current CP2K master, 2 meV with the pull request).
-- On small meshes (*N* ≤ 10) the pull request is not always closer to the limit than the current CP2K master. MoS₂ on 5×5×1: +93 meV with the pull request against −13 meV with the current CP2K master; on *N* = 6, 8, 10 it is 64, 22, 15 meV against 50, 12, 7 meV. H₂ bilayer on 5×5×1 and 7×7×1: +47 and +19 meV against −2 and −6 meV.
+- Both codes approach the same limit; the current CP2K master does so slowly, with an error of order 1/*N*. The H₂ monolayer on 15×15 is 46 meV from the limit with the current CP2K master and 1 meV with the pull request.
+- The even meshes change as well, because the charges of the model enter on every mesh (H₂ monolayer on 16×16: 13 meV from the limit with the current CP2K master, 2 meV with the pull request).
+- On small meshes (*N* ≤ 10) the pull request is not always closer to the limit than the current CP2K master. MoS₂ on 5×5: +93 meV with the pull request against −13 meV with the current CP2K master; on *N* = 6, 8, 10 it is 64, 22, 15 meV against 50, 12, 7 meV. H₂ bilayer on 5×5 and 7×7: +47 and +19 meV against −2 and −6 meV.
 
 ## Open point: Σᶜ
 
-The G₀W₀ band gap of the slabs still differs between odd and even *N* with the pull request. For hBN, neighbouring meshes with 11 ≤ *N* ≤ 16 differ by 58–113 meV, and 32×32×1 and 33×33×1 by 48 meV; the current CP2K master gives nearly the same differences (62–117 meV and 46 meV). The Hartree-Fock energy of the highest occupied band at Γ no longer shows such a difference; the remaining one is attributed to Σᶜ, where *W*(***q*** = 0) still uses the average over the neighbours. The pull request does not address this. The G₀W₀ gaps of all runs are in the table of all test cases.
+The G₀W₀ band gap of the slabs still differs between odd and even *N* with the pull request. For hBN, neighbouring meshes with 11 ≤ *N* ≤ 16 differ by 58–113 meV, and 32×32 and 33×33 by 48 meV; the current CP2K master gives nearly the same differences (62–117 meV and 46 meV). The Hartree-Fock energy of the highest occupied band at Γ no longer shows such a difference; the remaining one is attributed to Σᶜ, where *W*(***q*** = 0) still uses the average over the neighbours. The pull request does not address this. The G₀W₀ gaps of all runs are in the table of all test cases.
 
 ## Sixteen 2D materials with realistic settings
 
@@ -164,7 +164,7 @@ The G₀W₀ band gap of the slabs still differs between odd and even *N* with t
 
 - 16 monolayers: MoS₂, MoSe₂, MoTe₂, WS₂, WSe₂, WTe₂ (2H structure), SnS₂, SnSe₂, HfS₂, HfSe₂, ZrS₂, ZrSe₂, PtS₂, PtSe₂ (1T structure), hBN and SiC (planar honeycomb).
 - How the set was chosen: common semiconducting monolayers of the transition-metal dichalcogenide families, plus two planar honeycomb monolayers. The set was fixed before the runs.
-- k meshes *N*×*N*×1 with every *N* from 6 to 18 (odd *N* is a Γ-centred mesh), with the current CP2K master and with the pull request: 16 × 2 × 13 = 416 runs. All 416 runs finished, and no result was removed.
+- k meshes *N*×*N* with every *N* from 6 to 18 (odd *N* is a Γ-centred mesh), with the current CP2K master and with the pull request: 16 × 2 × 13 = 416 runs. All 416 runs finished, and no result was removed.
 
 ### Settings and code versions
 
@@ -183,7 +183,7 @@ In all figures the red dashed line with circles is the current CP2K master and t
 - With the current CP2K master, the value on an odd mesh lies below the curve through the even meshes. With the pull request the odd meshes are on or close to that curve: for hBN, the odd meshes *N* = 9, 11, 13 are 16, 9, 5 meV below the converged value with the current CP2K master and 6, 3, 2 meV above it with the pull request; for HfS₂, 24, 13, 8 meV below against 4, 1, 0 meV.
 - Distance of the odd meshes from the curve through the even meshes: smaller with the pull request for 14 of 16 materials, the same within 2 meV for 2 of 16 (SnS₂, SnSe₂), larger for 0 of 16. Distance from the converged value: smaller for 9 of 16, the same for 7 of 16, larger for 0 of 16.
 - For the Hf and Zr dichalcogenides the Hartree-Fock VBM still alternates between odd and even *N* with the pull request, less than before (distance from the even-mesh curve: HfS₂ 22 → 13 meV, ZrS₂ 27 → 17 meV, HfSe₂ 44 → 34 meV, ZrSe₂ 65 → 54 meV). SnS₂ and SnSe₂ scatter by about 10 meV with both codes and do not improve.
-- On 7×7×1 the pull request is further from the converged value for the six 2H monolayers, hBN and SiC (MoS₂: 104 against 70 meV); there its value is close to the curve through the even meshes, which is itself far from converged (127 meV on 6×6×1, 36 meV on 8×8×1).
+- On 7×7 the pull request is further from the converged value for the six 2H monolayers, hBN and SiC (MoS₂: 104 against 70 meV); there its value is close to the curve through the even meshes, which is itself far from converged (127 meV on 6×6, 36 meV on 8×8).
 
 The corresponding figure for the Hartree-Fock CBM is `2d_materials/fig_2d_hf_cbm_vs_kmesh.png`: distance of the odd meshes from the even-mesh curve smaller for 10 of 16 materials, the same for 6 of 16, larger for 0 of 16; distance from the converged value smaller for 7 of 16, the same for 6 of 16, larger for 3 of 16 (PtS₂, PtSe₂, SiC).
 
@@ -212,7 +212,7 @@ The corresponding figure for the Hartree-Fock CBM is `2d_materials/fig_2d_hf_cbm
 - Distance of the odd meshes from the curve through the even meshes: smaller with the pull request for 14 of 16 materials, the same within 2 meV for 1 of 16 (SnSe₂), larger for 1 of 16 (PtSe₂, 7 → 16 meV).
 - With the current CP2K master, the gap on an odd mesh lies above the curve through the even meshes. With the pull request it lies on that curve or a few meV below it for the Mo, W, Hf and Zr monolayers: HfS₂ on *N* = 9, 11, 13 is 30, 18, 12 meV above the mean of the two neighbouring even meshes with the current CP2K master and 4 meV with the pull request; MoS₂ is 20, 3, 3 meV above with the current CP2K master, and 4 meV above, 5 and 3 meV below with the pull request.
 - Distance from the converged value over the odd meshes *N* = 9 to 17: smaller with the pull request for 4 of 16 materials (PtS₂, SiC, SnS₂, hBN), the same within 2 meV for 2 of 16 (HfS₂, SnSe₂), larger for 10 of 16 (the six 2H monolayers, HfSe₂, ZrS₂, ZrSe₂, PtSe₂). The gap on the even meshes rises with *N* towards the converged value, so the odd-mesh values of the current CP2K master, which are too high against the even meshes, are nearer to the converged value: the error of Σˣ on odd meshes partly cancelled the slow convergence with *N*. Example, ZrSe₂ on *N* = 9 and 11: 24 and 4 meV below the converged value with the current CP2K master, 47 and 18 meV with the pull request; the even meshes *N* = 8, 10, 12 are 55, 28, 12 meV below.
-- On 7×7×1 the gap with the pull request is 23 to 53 meV lower than with the current CP2K master for all 16 materials and, except for hBN, further from the converged value.
+- On 7×7 the gap with the pull request is 23 to 53 meV lower than with the current CP2K master for all 16 materials and, except for hBN, further from the converged value.
 - hBN and SiC keep an offset between odd and even meshes with the pull request: hBN 43 meV on *N* = 9 and 22 meV on *N* = 17 (current CP2K master: 65 and 25 meV), SiC 29 and 6 meV (48 and 10 meV). It comes from Σᶜ: the fitted charges of the model enter *W* as well, but on a Γ-centred mesh the value of *W*(***q*** = 0) is still the average over the nearest mesh points around Γ, and in 2D *W*(***q***) changes near Γ on a length in ***q*** that is shorter than the spacing of these meshes. Two alternatives for *W*(***q*** = 0), the exact value and a linear extrapolation in |***q***| from the two nearest rings of mesh points, were tested for hBN and were not better; they are not part of the pull request.
 
 The counts and the mean distances of every material are in `2d_materials/odd_mesh_deviation_counts.txt`.

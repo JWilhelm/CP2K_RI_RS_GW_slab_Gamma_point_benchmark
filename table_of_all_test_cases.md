@@ -1,4 +1,4 @@
-| system | *N*×*N*×1 | HF VBM at Γ, current CP2K master (eV) | HF VBM at Γ, pull request (eV) | G₀W₀ gap, current CP2K master (eV) | G₀W₀ gap, pull request (eV) |
+| system | *N*×*N* | HF VBM at Γ, current CP2K master (eV) | HF VBM at Γ, pull request (eV) | G₀W₀ gap, current CP2K master (eV) | G₀W₀ gap, pull request (eV) |
 |---|---|---|---|---|---|
 | H₂ monolayer | 3 | -16.660 | -16.171 | 26.331 | 25.932 |
 | H₂ monolayer | 4 | -16.498 | -16.450 | 25.134 | 25.103 |

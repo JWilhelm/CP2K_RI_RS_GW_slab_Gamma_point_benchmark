@@ -1,4 +1,4 @@
-"""G0W0@PBE VBM, CBM, gap and HF@PBE VBM, CBM of 16 2D materials vs k mesh N (N x N x 1): current CP2K master vs this pull request.
+"""G0W0@PBE VBM, CBM, gap and HF@PBE VBM, CBM of 16 2D materials vs k mesh N (N x N): current CP2K master vs this pull request.
 Reads results_2d.txt (from collect_2d.sh) next to this script, writes fig_2d_<quantity>_vs_kmesh.png/pdf."""
 import math, sys
 import matplotlib

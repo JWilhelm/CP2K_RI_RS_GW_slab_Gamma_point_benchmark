@@ -1,4 +1,4 @@
-# material code N (N x N x 1)  G0W0@PBE VBM CBM gap  HF@PBE VBM CBM (eV); code m2 = current CP2K master, f2 = this pull request
+# material code N (N x N)  G0W0@PBE VBM CBM gap  HF@PBE VBM CBM (eV); code m2 = current CP2K master, f2 = this pull request
 hBN     f2   6   -7.2010   -0.3380    6.8630   -9.1150    1.4100
 hBN     f2   7   -7.2370   -0.3270    6.9100   -9.1330    1.4030
 hBN     f2   8   -7.2380   -0.3400    6.8970   -9.1660    1.4110

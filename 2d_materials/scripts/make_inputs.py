@@ -1,4 +1,4 @@
-"""Inputs of the 16 2D materials (G0W0@PBE, RI-RS, k mesh KMESH x KMESH x 1): structures from ase.build with
+"""Inputs of the 16 2D materials (G0W0@PBE, RI-RS, k mesh KMESH x KMESH): structures from ase.build with
 PBE-like lattice constants a and thicknesses (vertical X-X distance), cell height 20 A."""
 import os
 from ase.build import graphene, mx2

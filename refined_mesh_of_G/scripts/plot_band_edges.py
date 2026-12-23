@@ -25,7 +25,7 @@ for edge in ("VBM", "CBM"):
         ax.yaxis.set_major_locator(MultipleLocator(50)); ax.yaxis.set_minor_locator(MultipleLocator(10))
         ax.grid(True, color="0.85", linewidth=0.5); ax.grid(True, which="minor", color="0.94", linewidth=0.3); ax.set_axisbelow(True)
     axs[0, 0].legend(frameon=True, fancybox=False, edgecolor="black", facecolor="white", framealpha=1, fontsize=7, loc="lower right")
-    fig.supxlabel(r"$N$ of the $N$×$N$×1 k mesh", fontsize=9)
+    fig.supxlabel(r"$N$ of the $N$×$N$ k mesh", fontsize=9)
     fig.supylabel(rf"G$_0$W$_0$ {edge} relative to the {edge} of this pull request at $N$ = 18 (meV)", fontsize=9)
     fig.tight_layout(pad=0.6)
     for e in ("png", "pdf"): fig.savefig(f"{here}/fig_{edge}_vs_kmesh_16_monolayers.{e}", dpi=200)

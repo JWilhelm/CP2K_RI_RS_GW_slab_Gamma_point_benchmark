@@ -8,7 +8,7 @@ names = {"h2": "H₂ monolayer", "h2bi": "H₂ bilayer", "hbn": "hBN monolayer",
 data = defaultdict(dict)
 for r in csv.DictReader(open(sys.argv[1])):
     data[(r["system"], int(r["N"]))][r["code"]] = (r["HF_VBM_Gamma_eV"], r["G0W0_gap_eV"])
-print("| system | *N*×*N*×1 | HF VBM at Γ, current CP2K master (eV) | HF VBM at Γ, pull request (eV) "
+print("| system | *N*×*N* | HF VBM at Γ, current CP2K master (eV) | HF VBM at Γ, pull request (eV) "
       "| G₀W₀ gap, current CP2K master (eV) | G₀W₀ gap, pull request (eV) |")
 print("|---|---|---|---|---|---|")
 for s in names:

@@ -1,5 +1,5 @@
 """Hartree-Fock energy of the highest occupied band at Gamma of four 2D slabs against the Gamma-centred
-N x N x 1 k mesh: current CP2K master and this pull request. Reads results.csv
+N x N k mesh: current CP2K master and this pull request. Reads results.csv
 (columns: system, code, N, HF VBM at Gamma in eV, G0W0 gap in eV; code current_cp2k_master or pull_request)."""
 import csv
 import sys

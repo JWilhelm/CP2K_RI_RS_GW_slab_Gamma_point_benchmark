@@ -1,4 +1,4 @@
-"""G0W0@PBE VBM, CBM, gap and HF@PBE VBM, CBM vs k mesh N of 16 2D materials (N x N x 1) and of Si and MgO (N x N x N):
+"""G0W0@PBE VBM, CBM, gap and HF@PBE VBM, CBM vs k mesh N of 16 2D materials (N x N) and of Si and MgO (N x N x N):
 current CP2K master vs this pull request. Band edges on the dense band-structure path, the same k points for every N.
 Reads results.txt (from collect.py) next to this script, writes fig_<quantity>_vs_kmesh.png/pdf."""
 import math, sys
