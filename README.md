@@ -1,6 +1,6 @@
 # Γ-point correction of periodic RI-RS G₀W₀ in CP2K for 2D slabs: convergence with the k mesh
 
-## Current benchmark: G on a finer k mesh (22 Dec 2026)
+## Current benchmark: G on a finer k mesh (23 Dec 2026)
 
 This section belongs to the current version of https://github.com/cp2k/cp2k/pull/7161. RI-RS GW runs on a Γ-centred k mesh, the Green's function G uses twice as many k points per periodic direction (slabs always, 3D only in the self-energy and only if the band path has points off the mesh), and for slabs *W*(***q*** = 0) is estimated from ***q*** points close to Γ while the Γ-point model is integrated over the Brillouin zone.
 
@@ -8,16 +8,27 @@ This section belongs to the current version of https://github.com/cp2k/cp2k/pull
 
 The test set is the one of the section below: 16 monolayers and bulk Si and MgO, same inputs. Absolute difference between the G₀W₀ gap on *N*×*N*×1 and on 18×18×1 (same code), over all 16 monolayers, in meV:
 
-| *N* | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
-|---|---|---|---|---|---|---|---|---|
-| current CP2K master, mean | 77 | 64 | 28 | 21 | 12 | 14 | 6 | 7 |
-| current CP2K master, largest | 115 | 110 | 58 | 48 | 29 | 42 | 13 | 34 |
-| this pull request, mean | 7 | 6 | 4 | 3 | 2 | 2 | 1 | 1 |
-| this pull request, largest | 19 | 17 | 12 | 8 | 6 | 4 | 4 | 2 |
+| *N* | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| current CP2K master, mean | 77 | 64 | 28 | 21 | 12 | 14 | 6 | 7 | 1 | 4 | 0 | 3 |
+| current CP2K master, largest | 115 | 110 | 58 | 48 | 29 | 42 | 13 | 34 | 6 | 29 | 1 | 22 |
+| this pull request, mean | 7 | 6 | 4 | 3 | 2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
+| this pull request, largest | 19 | 17 | 12 | 8 | 6 | 4 | 4 | 2 | 2 | 1 | 1 | 1 |
 
-On 18×18×1 the gaps of both codes agree within 6 meV. Not finished yet with this version (still running, no failed run): most monolayers on *N* = 14 to 17, Si on *N* = 6 to 8 and MgO. The run times in the outputs come from different nodes and cannot be compared directly.
+On 18×18×1 the gaps of both codes agree within 6 meV. All 208 runs of the monolayers (16 materials, *N* = 6 to 18) finished.
 
-Files in `refined_mesh_of_G/`: `gaps.txt` (material, code, then *N*:gap in eV; `m7` = current CP2K master, `p7` = earlier version of this pull request, `fx` = this pull request; `hBNz30` = hBN with 30 Å cell height), `runs.tar.xz` (input, output and band structure of every finished `fx` run), `scripts/plot_gaps.py` (figure). The runs of `m7` and `p7` are in `band_edges_on_dense_path/runs.tar.xz`.
+Bulk: indirect G₀W₀ gap (eV) as printed by CP2K, *N*×*N*×*N* k mesh. All 10 runs finished.
+
+| *N* | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|
+| MgO, current CP2K master | 7.213 | 7.455 | 7.404 | 7.455 | 7.441 |
+| MgO, this pull request | 7.456 | 7.455 | 7.457 | 7.455 | 7.455 |
+| Si, current CP2K master | 0.904 | 1.075 | 1.032 | 1.078 | 1.063 |
+| Si, this pull request | 1.113 | 1.073 | 1.084 | 1.077 | 1.080 |
+
+The run times in the outputs come from different nodes and cannot be compared directly.
+
+Files in `refined_mesh_of_G/`: `gaps.txt` (material, code, then *N*:gap in eV; `m7` = current CP2K master, `p7` = earlier version of this pull request, `fx` = this pull request; `hBNz30` = hBN with 30 Å cell height; computed from the band energies rounded to 1 meV, so a value can differ by 1 meV from the gap CP2K prints), `runs.tar.xz` (input, output and band structure of all `fx` runs; `si/fxn` repeats Si on *N* = 7 and 8 on a whole compute node, with the same gaps), `scripts/plot_gaps.py` (figure). The runs of `m7` and `p7` are in `band_edges_on_dense_path/runs.tar.xz`.
 
 ## Earlier version of the pull request: band edges on a dense band path (21 Dec 2026)
 
