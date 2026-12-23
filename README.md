@@ -17,6 +17,19 @@ The test set is the one of the section below: 16 monolayers and bulk Si and MgO,
 
 On 18×18×1 the gaps of both codes agree within 6 meV. All 208 runs of the monolayers (16 materials, *N* = 6 to 18) finished.
 
+The valence band maximum (VBM) and the conduction band minimum (CBM) converge in the same way. Absolute difference from 18×18×1 (same code), mean / largest over the 16 monolayers, in meV:
+
+| *N* | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| VBM, current CP2K master | 42 / 71 | 35 / 55 | 16 / 37 | 11 / 23 | 6 / 19 | 7 / 12 | 3 / 9 | 4 / 9 | 1 / 4 | 1 / 8 | 0 / 1 | 1 / 6 |
+| VBM, this pull request | 3 / 12 | 4 / 9 | 2 / 7 | 2 / 4 | 1 / 3 | 1 / 2 | 0 / 2 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 0 | 0 / 1 |
+| CBM, current CP2K master | 36 / 60 | 31 / 55 | 13 / 23 | 10 / 32 | 6 / 11 | 7 / 30 | 3 / 6 | 4 / 25 | 1 / 2 | 3 / 21 | 0 / 1 | 2 / 16 |
+| CBM, this pull request | 4 / 14 | 3 / 8 | 2 / 5 | 1 / 4 | 1 / 3 | 1 / 2 | 0 / 2 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 1 | 0 / 1 |
+
+![](refined_mesh_of_G/fig_VBM_vs_kmesh_16_monolayers.png)
+
+![](refined_mesh_of_G/fig_CBM_vs_kmesh_16_monolayers.png)
+
 Bulk: indirect G₀W₀ gap (eV) as printed by CP2K, *N*×*N*×*N* k mesh. All 10 runs finished.
 
 | *N* | 4 | 5 | 6 | 7 | 8 |
@@ -28,7 +41,7 @@ Bulk: indirect G₀W₀ gap (eV) as printed by CP2K, *N*×*N*×*N* k mesh. All 1
 
 The run times in the outputs come from different nodes and cannot be compared directly.
 
-Files in `refined_mesh_of_G/`: `gaps.txt` (material, code, then *N*:gap in eV; `m7` = current CP2K master, `p7` = earlier version of this pull request, `fx` = this pull request; `hBNz30` = hBN with 30 Å cell height; computed from the band energies rounded to 1 meV, so a value can differ by 1 meV from the gap CP2K prints), `runs.tar.xz` (input, output and band structure of all `fx` runs; `si/fxn` repeats Si on *N* = 7 and 8 on a whole compute node, with the same gaps), `scripts/plot_gaps.py` (figure). The runs of `m7` and `p7` are in `band_edges_on_dense_path/runs.tar.xz`.
+Files in `refined_mesh_of_G/`: `gaps.txt` (material, code, then *N*:gap in eV; `m7` = current CP2K master, `p7` = earlier version of this pull request, `fx` = this pull request; `hBNz30` = hBN with 30 Å cell height; computed from the band energies rounded to 1 meV, so a value can differ by 1 meV from the gap CP2K prints), `runs.tar.xz` (input, output and band structure of all `fx` runs; `si/fxn` repeats Si on *N* = 7 and 8 on a whole compute node, with the same gaps), `band_edges.txt` (VBM and CBM of SCF and G₀W₀), `scripts/` (evaluation of the band edges and figures). The runs of `m7` and `p7` are in `band_edges_on_dense_path/runs.tar.xz`.
 
 ## Earlier version of the pull request: band edges on a dense band path (21 Dec 2026)
 
