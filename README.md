@@ -43,6 +43,44 @@ The run times in the outputs come from different nodes and cannot be compared di
 
 Files in `refined_mesh_of_G/`: `gaps.txt` (material, code, then *N*:gap in eV; `m7` = current CP2K master, `p7` = earlier version of this pull request, `fx` = this pull request; `hBNz30` = hBN with 30 Å cell height; computed from the band energies rounded to 1 meV, so a value can differ by 1 meV from the gap CP2K prints), `runs.tar.xz` (input, output and band structure of all `fx` runs; `si/fxn` repeats Si on *N* = 7 and 8 on a whole compute node, with the same gaps), `band_edges.txt` (VBM and CBM of SCF and G₀W₀), `scripts/` (evaluation of the band edges and figures). The runs of `m7` and `p7` are in `band_edges_on_dense_path/runs.tar.xz`.
 
+## Independent test set: ten more crystals and seven more monolayers (24 Dec 2026)
+
+This section belongs to the current version of https://github.com/cp2k/cp2k/pull/7161. The test set was fixed before the runs: ten crystals (C, BN, cubic SiC, GaAs, Ge, LiF, NaCl, AlN, TiO₂, bulk 2H-MoS₂) and seven monolayers (GaSe, InSe, MoSSe, graphene, phosphorene, PbO, and MoS₂ in a rectangular cell with two formula units; periodic in x and y, so the k mesh is *N*×*N*). G₀W₀@PBE with aug-DZVP-MOLOPT-GTH tier-2 basis sets and GTH pseudopotentials. The lattice constants are close to experiment or PBE and the internal coordinates are approximate, because only the convergence with the k mesh is tested.
+
+There are 182 runs (91 k meshes, each with the current CP2K master and with this pull request); 180 finished. For graphene on 9×9 the SCF did not converge with either code.
+
+![](independent_test_set/fig_vbm_cbm_gap_vs_kmesh.png)
+
+The figure combines both test sets. Top row: 21 monolayers, the 16 of the sections above and GaSe, InSe, MoSSe, phosphorene and PbO. Bottom row: 10 crystals, Si and MgO of the sections above and C, BN, SiC, GaAs, Ge, LiF, NaCl and AlN (AlN has fewer k points along c). Red is the current CP2K master, blue this pull request; solid lines are the mean, dashed lines the largest absolute difference. In contrast to the tables above, the reference is the densest mesh of this pull request for both codes: 18×18 for the monolayers, *N* = 8 for the crystals.
+
+The valence band maximum (VBM) and the conduction band minimum (CBM), taken as the extrema along the band path, also converge quickly; their differences are generally smaller than those of the gap. The crystals have *N*×*N*×*N* k meshes, only AlN has 4×4×3, 5×5×3, 6×6×4, 7×7×4 and 8×8×5. Largest (mean) absolute difference from the densest mesh of this pull request, in meV:
+
+| k mesh | code | VBM | CBM | gap |
+|---|---|---|---|---|
+| 21 monolayers, 6×6 | current CP2K master | 71 (35) | 60 (36) | 115 (70) |
+| | this pull request | 12 (3) | 14 (4) | 19 (6) |
+| 21 monolayers, 12×12 | current CP2K master | 9 (3) | 8 (3) | 13 (5) |
+| | this pull request | 2 (0.5) | 2 (0.5) | 4 (1) |
+| 10 crystals, N = 4 | current CP2K master | 168 (92) | 139 (82) | 283 (174) |
+| | this pull request | 47 (13) | 57 (18) | 104 (26) |
+| 10 crystals, N = 5 | current CP2K master | 24 (10) | 27 (11) | 34 (12) |
+| | this pull request | 24 (10) | 35 (11) | 36 (13) |
+| 10 crystals, N = 6 | current CP2K master | 42 (19) | 34 (20) | 66 (39) |
+| | this pull request | 10 (2) | 11 (3) | 21 (4) |
+
+In 3D the largest improvements are on even meshes: meshes with only odd numbers of k points already contain Γ, and both codes give nearly the same there. The largest gap difference of this pull request at *N* = 4 and *N* = 6 is that of Ge.
+
+Four materials are not in the figure, because they have other meshes or no gap. They are all in the table of all test cases.
+
+- TiO₂, gap on 4×4×6 / 6×6×9: 3.352 / 3.356 eV with the current CP2K master, 3.354 / 3.355 eV with this pull request.
+- Bulk 2H-MoS₂, gap on 6×6×2 / 7×7×2 / 12×12×3: 1.236 / 1.200 / 1.245 eV with the current CP2K master, 1.240 / 1.243 / 1.245 eV with this pull request.
+- MoS₂ monolayer in the rectangular cell, gap on 6×3 / 18×9: 2.375 / 2.419 eV with the current CP2K master, 2.429 / 2.417 eV with this pull request.
+- Graphene has no gap. Its G₀W₀ band edges at the Dirac point are not converged with either code: CBM minus VBM varies between -0.35 and 0.17 eV on 6×6 to 12×12; on 18×18 it is -0.024 eV with the current CP2K master and 0.042 eV with this pull request.
+
+Run times of this pull request relative to the current CP2K master. Measured on the same node: WTe₂ 1.2 (6×6), 1.5 (12×12) and 1.4 (18×18); Si 398 → 500 s on 4×4×4 (1.3) and 466 → 755 s on 6×6×6 (1.6). The runs of this test set used whole compute nodes of the same type, but not the same node: the ratio is between 0.6 and 2 for most runs. It is larger for small-cell semiconductors on dense meshes and for 2H-MoS₂: up to 3.2 (Ge on 8×8×8, 41 → 133 s) and 3.1 (2H-MoS₂ on 12×12×3, 617 → 1927 s). Ratios of 2 or more also occur for GaAs on 7×7×7 and 8×8×8 (2.1), NaCl on 8×8×8 (2.1), Ge on 6×6×6 and 7×7×7 (2.3 and 2.4) and 2H-MoS₂ on 7×7×2 to 9×9×2 (2.0 to 2.5).
+
+Files in `independent_test_set/`: `band_edges.txt` (material, code, *N*, then VBM and CBM of SCF and G₀W₀; `v7master` = current CP2K master of 21 Dec 2026, `s3` = this pull request), `run_times.txt`, `k_meshes.txt`, `table_of_all_test_cases.md`, `fig_vbm_cbm_gap_vs_kmesh.png` and `.pdf`, `runs.tar.xz` (input, output and band structure of all 182 runs; user names, node names and paths replaced), `scripts/` (`make_inputs.py`, `table_of_all_test_cases.py`, `plot_vbm_cbm_gap.py`).
+
 ## Earlier version of the pull request: band edges on a dense band path (21 Dec 2026)
 
 This section describes an earlier version of https://github.com/cp2k/cp2k/pull/7161 (Γ-centred mesh only), called "this pull request" in this section. It changed one thing: RI-RS GW with k-points runs on the Γ-centred k mesh of the size of the SCF mesh. Before, it ran on the SCF mesh itself; an even Monkhorst-Pack mesh is shifted and does not contain ***q*** = 0, where *V*(***q***) and *W*(***q***) are singular, and the Γ-point model can treat this singularity only when ***q*** = 0 is a mesh point. So band energies alternated between even and odd *N*, in 2D and in 3D. RI-RS RPA keeps the SCF mesh, and tensor-based GW is not affected.
